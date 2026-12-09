@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Warung Seblak Teh Dewi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff7fb;
+            --card: #fff;
+            --ink: #4a3f55;
+            --soft: #8d7f9a;
+            --pink: #ffd3e4;
+            --peach: #ffe2d1;
+            --mint: #cdf3e2;
+            --lav: #e3dbff;
+            --sky: #d3eaff;
+            --butter: #fff1b8;
+            --acc: #ff8fb8;
+            --accd: #e5659a;
+            --line: #f1e3ef;
+            --sh: 0 6px 0 rgba(229, 101, 154, .14);
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #2a2233;
+                --card: #3a3046;
+                --ink: #f6eefa;
+                --soft: #c1b2cf;
+                --pink: #5d3a4e;
+                --peach: #5b4338;
+                --mint: #2f5446;
+                --lav: #4a4070;
+                --sky: #34506b;
+                --butter: #625a2f;
+                --line: #4d4259;
+                --sh: 0 6px 0 rgba(0, 0, 0, .25);
+                color-scheme: dark
+            }
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Nunito, system-ui, sans-serif;
+            font-weight: 500
+        }
+
+        h1,
+        h2,
+        h3,
+        .b {
+            font-family: 'Baloo 2', Nunito, sans-serif;
+            font-weight: 700;
+            margin: 0
+        }
+
+        #app {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 14px 14px 96px;
+            min-height: 100vh
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--pink), var(--lav));
+            border-radius: 28px;
+            padding: 16px 18px;
+            box-shadow: var(--sh);
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero h1 {
+            font-size: 24px
+        }
+
+        .hero p {
+            margin: 2px 0 0;
+            color: var(--soft);
+            font-size: 13px
+        }
+
+        .hero .fl {
+            position: absolute;
+            right: 14px;
+            top: 8px;
+            font-size: 34px;
+            animation: fl 3s ease-in-out infinite
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-8px) rotate(8deg)
+            }
+        }
+
+        .roles {
+            display: flex;
+            gap: 6px;
+            margin: 12px 0;
+            background: var(--card);
+            padding: 5px;
+            border-radius: 999px;
+            box-shadow: var(--sh)
+        }
+
+        .roles button {
+            flex: 1;
+            border: 0;
+            background: none;
+            padding: 9px 4px;
+            border-radius: 999px;
+            font: 700 13px 'Baloo 2';
+            color: var(--soft);
+            cursor: pointer;
+            transition: .2s
+        }
+
+        .roles button.on {
+            background: var(--acc);
+            color: #fff;
+            transform: scale(1.04)
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 14px;
+            margin: 12px 0;
+            box-shadow: var(--sh);
+            animation: pop .35s both
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.94);
+                opacity: 0
+            }
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .sp {
+            justify-content: space-between
+        }
+
+        .em {
+            width: 62px;
+            height: 62px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-size: 32px;
+            flex: none
+        }
+
+        .c0 {
+            background: var(--pink)
+        }
+
+        .c1 {
+            background: var(--mint)
+        }
+
+        .c2 {
+            background: var(--butter)
+        }
+
+        .c3 {
+            background: var(--sky)
+        }
+
+        .c4 {
+            background: var(--lav)
+        }
+
+        .c5 {
+            background: var(--peach)
+        }
+
+        .m {
+            flex: 1;
+            min-width: 0
+        }
+
+        .m b {
+            font-size: 16px;
+            display: block
+        }
+
+        .m small {
+            color: var(--soft)
+        }
+
+        .price {
+            font: 700 15px 'Baloo 2';
+            color: var(--accd)
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 10px 18px;
+            background: var(--acc);
+            color: #fff;
+            font: 700 14px 'Baloo 2';
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--accd);
+            transition: .12s
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--accd)
+        }
+
+        .btn.g {
+            background: var(--mint);
+            color: var(--ink);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, .1)
+        }
+
+        .btn.s {
+            background: var(--lav);
+            color: var(--ink);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, .1)
+        }
+
+        .btn.r {
+            background: var(--peach);
+            color: var(--ink);
+            box-shadow: 0 4px 0 rgba(0, 0, 0, .1)
+        }
+
+        .btn[disabled] {
+            opacity: .45;
+            pointer-events: none
+        }
+
+        .btn.w {
+            width: 100%;
+            margin-top: 10px;
+            padding: 13px
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font: 700 12px 'Baloo 2';
+            background: var(--lav)
+        }
+
+        .chip.ok {
+            background: var(--mint)
+        }
+
+        .chip.wa {
+            background: var(--butter)
+        }
+
+        .chip.no {
+            background: var(--peach)
+        }
+
+        .nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            justify-content: center;
+            pointer-events: none
+        }
+
+        .nav div {
+            pointer-events: auto;
+            display: flex;
+            gap: 6px;
+            background: var(--card);
+            padding: 6px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(180, 100, 160, .25);
+            width: 100%;
+            max-width: 340px
+        }
+
+        .nav button {
+            flex: 1;
+            border: 0;
+            background: none;
+            padding: 10px;
+            border-radius: 999px;
+            font: 700 14px 'Baloo 2';
+            color: var(--soft);
+            cursor: pointer
+        }
+
+        .nav button.on {
+            background: var(--pink);
+            color: var(--ink)
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(74, 63, 85, .45);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 9;
+            animation: fade .2s
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0
+            }
+        }
+
+        .sheet {
+            background: var(--bg);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 32px 32px 0 0;
+            padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+            max-height: 90vh;
+            overflow: auto;
+            animation: up .3s cubic-bezier(.2, 1.3, .5, 1)
+        }
+
+        @keyframes up {
+            from {
+                transform: translateY(60%)
+            }
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+            margin: 8px 0 12px
+        }
+
+        .dots i {
+            height: 8px;
+            flex: 1;
+            border-radius: 9px;
+            background: var(--line)
+        }
+
+        .dots i.on {
+            background: var(--acc)
+        }
+
+        .pick {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0
+        }
+
+        .pick button {
+            border: 3px solid transparent;
+            border-radius: 22px;
+            padding: 18px 8px;
+            background: var(--card);
+            font: 700 15px 'Baloo 2';
+            color: var(--ink);
+            cursor: pointer;
+            box-shadow: var(--sh);
+            transition: .15s
+        }
+
+        .pick button span {
+            display: block;
+            font-size: 34px
+        }
+
+        .pick button.on {
+            border-color: var(--acc);
+            background: var(--pink);
+            transform: scale(1.04)
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 16px;
+            border: 2px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            font: 500 16px Nunito;
+            margin-top: 6px
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--acc)
+        }
+
+        .err {
+            color: var(--accd);
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 8px
+        }
+
+        .q {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .q button {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--lav);
+            color: var(--ink);
+            font: 700 18px 'Baloo 2';
+            cursor: pointer
+        }
+
+        .tot {
+            display: flex;
+            justify-content: space-between;
+            font: 700 18px 'Baloo 2';
+            padding-top: 8px;
+            border-top: 2px dashed var(--line);
+            margin-top: 8px
+        }
+
+        .toast {
+            position: fixed;
+            top: calc(12px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink);
+            color: var(--bg);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font: 700 14px 'Baloo 2';
+            z-index: 20;
+            animation: pop .3s
+        }
+
+        .stat {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .stat .card {
+            margin: 0;
+            text-align: center
+        }
+
+        .stat b {
+            font: 700 22px 'Baloo 2';
+            display: block
+        }
+
+        .bar {
+            height: 14px;
+            border-radius: 9px;
+            background: var(--sky);
+            overflow: hidden;
+            margin-top: 6px
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--acc);
+            border-radius: 9px
+        }
+
+        .empty {
+            text-align: center;
+            color: var(--soft);
+            padding: 30px 10px
+        }
+
+        .empty span {
+            font-size: 44px;
+            display: block
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            margin: 6px 0
+        }
+
+        .tabs button {
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 14px;
+            background: var(--card);
+            font: 700 13px 'Baloo 2';
+            color: var(--soft);
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .tabs button.on {
+            background: var(--lav);
+            color: var(--ink)
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script>
+        const rp = n => 'Rp' + n.toLocaleString('id-ID');
+        const S = {
+            per: 'harian', role: 'cust', tab: 'menu', auth: { dapur: false, admin: false }, login: null, err: '', d: null, step: 0, oid: null, atab: 'bayar', toast: '',
+            menus: [{ id: 1, n: 'Seblak Prasmanan', d: 'Racik sendiri, pedasnya sesuai selera', p: 18000, e: '🍲', on: 1 }, { id: 2, n: 'Mie Jebew', d: 'Mie pedas gurih level jebew', p: 14000, e: '🍜', on: 1 }, { id: 3, n: 'Seblak Ceker', d: 'Ceker empuk, kuah kental', p: 15000, e: '🍗', on: 1 }, { id: 4, n: 'Paket Hemat', d: 'Seblak + es teh manis', p: 20000, e: '🧋', on: 1 }, { id: 5, n: 'Mie Jebew Level 5', d: 'Khusus pemberani', p: 16000, e: '🌶️', on: 0 }],
+            addons: [{ id: 1, n: 'Telur', p: 3000, e: '🥚', on: 1 }, { id: 2, n: 'Sosis', p: 3000, e: '🌭', on: 1 }, { id: 3, n: 'Bakso', p: 4000, e: '🍡', on: 1 }, { id: 4, n: 'Keju', p: 4000, e: '🧀', on: 1 }, { id: 5, n: 'Kerupuk', p: 2000, e: '🍘', on: 0 }],
+            orders: []
+        };
+        let seq = 1;
+        function mk(menu, qty, ad, svc, time, total, pay, ps, ks, day = 0) { S.orders.push({ id: 'MM' + String(100 + seq++), menu, qty, ad, svc, time, total, pay, ps, ks, day, seen: 1 }) }
+        mk('Seblak Prasmanan', 1, ['Telur'], 'Dine-in', '12:00', 21000, 'QRIS', 'Lunas', 2);
+        mk('Mie Jebew', 2, [], 'Takeaway', '12:00', 28000, 'Tunai', 'Lunas', 1);
+        mk('Seblak Ceker', 1, ['Keju'], 'Dine-in', '12:00', 19000, 'QRIS', 'Lunas', 0);
+        mk('Paket Hemat', 1, [], 'Takeaway', '13:30', 20000, 'Tunai', 'Lunas', 2);
+        mk('Seblak Ceker', 2, [], 'Dine-in', '12:30', 30000, 'Tunai', 'Lunas', 2, 2);
+        mk('Mie Jebew', 3, ['Telur'], 'Takeaway', '18:00', 45000, 'QRIS', 'Lunas', 2, 5);
+        mk('Seblak Prasmanan', 2, ['Keju', 'Sosis'], 'Dine-in', '19:00', 44000, 'QRIS', 'Lunas', 2, 12);
+        mk('Paket Hemat', 2, [], 'Dine-in', '11:00', 40000, 'Tunai', 'Lunas', 2, 20);
+        const KS = ['Menunggu', 'Diproses', 'Siap'];
+        const $ = s => document.querySelector(s);
+        function toast(t) { S.toast = t; render(); setTimeout(() => { S.toast = ''; render() }, 1800) }
+        function go(r) { S.err = ''; if (r !== 'cust' && !S.auth[r]) { S.login = r } else { S.login = null } S.role = S.login ? S.role : r; render() }
+        function doLogin() {
+            const u = $('#u').value.trim(), p = $('#p').value; if (!u || !p) { S.err = 'Semua kolom wajib diisi'; return render() }
+            if (u !== S.login || p !== '1234') { S.err = 'Username atau password salah'; return render() }
+            S.auth[S.login] = true; S.role = S.login; S.login = null; S.err = ''; toast('Yay, berhasil masuk! 🎉')
+        }
+        function logout() { S.auth.dapur = S.auth.admin = false; S.role = 'cust'; render() }
+        function start(id) { S.d = { m: S.menus.find(x => x.id === id), qty: 1, svc: null, time: '', ad: {} }; S.step = 1; S.err = ''; render() }
+        function close() { S.d = null; S.step = 0; S.err = ''; render() }
+        function pickSvc(v) { S.d.svc = v; S.err = ''; render() }
+        function next() {
+            const d = S.d; S.err = '';
+            if (S.step === 1 && !d.svc) S.err = 'Silakan pilih layanan terlebih dahulu';
+            else if (S.step === 2) {
+                d.time = $('#tm').value; const t = d.time, n = new Date(), now = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+                if (!t) S.err = 'Jam wajib diisi'; else if (t < '10:00' || t > '21:00') S.err = 'Di luar jam operasional (10:00 - 21:00)';
+                else if (t < now) S.err = 'Jam sudah terlewat, pilih jam lain ya';
+                else if (S.orders.filter(o => o.time === t && !o.day && o.ps !== 'Ditolak').length >= 3) S.err = 'Slot jam ' + t + ' sudah penuh, pilih jam lain ya'
+            }
+            if (!S.err) S.step++; render()
+        }
+        function qty(k, v) { S.d.ad[k] = Math.max(0, (S.d.ad[k] || 0) + v); render() }
+        function q0(v) { S.d.qty = Math.max(1, S.d.qty + v); render() }
+        function adList() { return S.addons.filter(a => S.d.ad[a.id] > 0) }
+        function total() { const d = S.d; return d.m.p * d.qty + adList().reduce((s, a) => s + a.p * S.d.ad[a.id], 0) }
+        function confirmO() { const d = S.d; mk(d.m.n, d.qty, adList().map(a => a.n + (d.ad[a.id] > 1 ? ' x' + d.ad[a.id] : '')), d.svc, d.time, total(), null, 'Menunggu Pembayaran', 0); S.oid = S.orders[S.orders.length - 1].id; S.orders[S.orders.length - 1].seen = 0; S.step = 5; render() }
+        function pay(m) { const o = S.orders.find(x => x.id === S.oid); o.pay = m; S.err = ''; render() }
+        function paid() {
+            const o = S.orders.find(x => x.id === S.oid); if (!o.pay) { S.err = 'Silakan pilih metode pembayaran'; return render() }
+            o.ps = o.pay === 'QRIS' ? 'Menunggu Konfirmasi' : 'Menunggu Pembayaran Tunai'; S.step = 6; render()
+        }
+        function fin() { S.d = null; S.step = 0; S.tab = 'orders'; render() }
+        function ks(id) { const o = S.orders.find(x => x.id === id); if (o.ks < 2) o.ks++; if (o.ks === 2) { toast('Notifikasi dikirim ke pelanggan 🔔'); return } render() }
+        function conf(id, ok) { const o = S.orders.find(x => x.id === id); o.ps = ok ? 'Lunas' : 'Ditolak'; toast(ok ? 'Pembayaran lunas ✅' : 'Pembayaran ditolak') }
+        function tog(t, id) { const l = S[t], x = l.find(i => i.id === id); x.on = x.on ? 0 : 1; render() }
+        function addItem(t) {
+            const n = $('#nn').value.trim(), p = +$('#np').value; if (!n || !(p > 0)) { S.err = 'Data belum lengkap atau harga tidak valid'; return render() }
+            S[t].push({ id: Date.now(), n, d: 'Menu baru dari kasir', p, e: t === 'menus' ? '🍛' : '✨', on: 1 }); S.err = ''; toast('Tersimpan! 💾')
+        }
+        function qr() {
+            let s = '', r = 7; const f = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#4a3f55"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#4a3f55"/>`;
+            for (let y = 0; y < 21; y++)for (let x = 0; x < 21; x++) { if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; r = (r * 9301 + 49297) % 233280; if (r % 100 < 48) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#4a3f55"/>` }
+            return `<svg viewBox="0 0 21 21" width="170" style="background:#fff;border-radius:16px;padding:8px;display:block;margin:10px auto">${s}${f(0, 0)}${f(14, 0)}${f(0, 14)}</svg>`
+        }
+        const chipPs = p => `<span class="chip ${p === 'Lunas' ? 'ok' : p === 'Ditolak' ? 'no' : 'wa'}">${p}</span>`;
+        const empty = (e, t) => `<div class="empty"><span>${e}</span>${t}</div>`;
+        function seen(id) { S.orders.find(x => x.id === id).seen = 1; render() }
+        function ban() { return S.orders.filter(o => o.ks === 2 && !o.seen).map(o => `<div class="card c1 row sp"><span>🔔 Pesanan <b>${o.id}</b> sudah siap, silakan diambil!</span><button class="btn g" onclick="seen('${o.id}')">Oke</button></div>`).join('') }
+        function cust() {
+            if (S.tab === 'orders') { const l = S.orders.slice().reverse().filter(o => o.pay && !o.day); return `<h2>Pesanan Saya 🧾</h2>` + (l.length ? l.map(o => `<div class="card"><div class="row sp"><b class="b">${o.id}</b>${chipPs(o.ps)}</div><div>${o.qty}x ${o.menu}${o.ad.length ? ' + ' + o.ad.join(', ') : ''}</div><small>${o.svc} · jam ${o.time} · ${o.pay}</small><div class="row sp" style="margin-top:8px"><span class="chip">Dapur: ${KS[o.ks]}</span><span class="price">${rp(o.total)}</span></div></div>`).join('') : empty('🫧', 'Belum ada pesanan. Yuk jajan dulu!')) }
+            const l = S.menus; return `<h2>Mau makan apa hari ini? 😋</h2>` + (l.length ? l.map((m, i) => `<div class="card row"><div class="em c${i % 6}">${m.e}</div><div class="m"><b class="b">${m.n}</b><small>${m.d}</small><div class="price">${rp(m.p)}</div></div>${m.on ? `<button class="btn" onclick="start(${m.id})">Pesan</button>` : `<span class="chip no">Tidak tersedia</span>`}</div>`).join('') : empty('🍽️', 'Menu belum tersedia'))
+        }
+        function sheet() {
+            const d = S.d; if (!d) return ''; const st = S.step; let h = `<div class="dots">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.min(st, 5) ? 'on' : ''}"></i>`).join('')}</div>`;
+            const er = S.err ? `<div class="err">🥺 ${S.err}</div>` : '';
+            if (st === 1) h += `<h2>Makan di mana nih?</h2><div class="pick"><button class="${d.svc === 'Dine-in' ? 'on' : ''}" onclick="pickSvc('Dine-in')"><span>🍽️</span>Dine-in</button><button class="${d.svc === 'Takeaway' ? 'on' : ''}" onclick="pickSvc('Takeaway')"><span>🛍️</span>Takeaway</button></div>${er}<button class="btn w" onclick="next()">Lanjut</button>`;
+            if (st === 2) h += `<h2>${d.svc === 'Dine-in' ? 'Jam kedatangan ⏰' : 'Jam pengambilan ⏰'}</h2><small>Jam buka 10:00 - 21:00. Coba 12:00 untuk lihat slot penuh.</small><input id="tm" type="time" value="${d.time}">${er}<button class="btn w" onclick="next()">Lanjut</button>`;
+            if (st === 3) h += `<h2>Mau topping tambahan? ✨</h2>` + S.addons.map((a, i) => `<div class="card row" style="margin:8px 0"><div class="em c${(i + 2) % 6}" style="width:46px;height:46px;font-size:24px">${a.e}</div><div class="m"><b class="b">${a.n}</b><span class="price">${rp(a.p)}</span></div>${a.on ? `<div class="q"><button onclick="qty(${a.id},-1)">-</button><b>${d.ad[a.id] || 0}</b><button onclick="qty(${a.id},1)">+</button></div>` : `<span class="chip no">Tidak tersedia</span>`}</div>`).join('') + `<button class="btn w" onclick="next()">${adList().length ? 'Simpan' : 'Lewati'}</button>`;
+            if (st === 4) h += `<h2>Cek pesananmu 🧸</h2><div class="card"><div class="row sp"><b class="b">${d.m.n}</b><div class="q"><button onclick="q0(-1)">-</button><b>${d.qty}</b><button onclick="q0(1)">+</button></div></div>${adList().map(a => `<div class="row sp"><span>${a.e} ${a.n} x${d.ad[a.id]}</span><span>${rp(a.p * d.ad[a.id])}</span></div>`).join('')}<small>${d.svc} · jam ${d.time}</small><div class="tot"><span>Total</span><span>${rp(total())}</span></div></div><button class="btn w" onclick="confirmO()">Konfirmasi Pesanan</button><button class="btn r w" onclick="close()">Batal</button>`;
+            if (st === 5) { const o = S.orders.find(x => x.id === S.oid); h += `<h2>Bayar yuk 💸</h2><div class="card"><div class="row sp"><span>Kode ${o.id}</span><span class="price">${rp(o.total)}</span></div></div><div class="pick"><button class="${o.pay === 'QRIS' ? 'on' : ''}" onclick="pay('QRIS')"><span>📱</span>QRIS</button><button class="${o.pay === 'Tunai' ? 'on' : ''}" onclick="pay('Tunai')"><span>💵</span>Tunai</button></div>` + (o.pay === 'QRIS' ? `<div class="card" style="text-align:center">Scan kode ini lalu bayar ${rp(o.total)}${qr()}</div>` : o.pay === 'Tunai' ? `<div class="card">Bayar langsung di kasir sesuai jam ${o.time}. Sebutkan kode <b>${o.id}</b> ya!</div>` : '') + er + `<button class="btn w" onclick="paid()">${o.pay === 'QRIS' ? 'Saya Sudah Membayar' : o.pay === 'Tunai' ? 'Konfirmasi Pembayaran Tunai' : 'Lanjut'}</button>` }
+            if (st === 6) { const o = S.orders.find(x => x.id === S.oid); h += `<div class="empty"><span>🎉</span><h2>Pesanan diterima!</h2><p>${o.pay === 'QRIS' ? 'Pembayaran sedang dikonfirmasi oleh kasir.' : 'Silakan bayar di kasir saat datang.'}<br>Kode: <b>${o.id}</b></p></div><button class="btn w" onclick="fin()">Lihat Pesanan Saya</button>` }
+            return `<div class="ov"><div class="sheet">${h}</div></div>`
+        }
+        function kitchen() {
+            const l = S.orders.filter(o => (o.ps === 'Lunas' || o.ps === 'Menunggu Pembayaran Tunai') && !o.day).sort((a, b) => a.time.localeCompare(b.time));
+            return `<h2>Layar Dapur 👩‍🍳</h2><small>Diurutkan dari jam terdekat</small>` + (l.length ? l.map(o => `<div class="card"><div class="row sp"><b class="b">⏰ ${o.time}</b><span class="chip ${o.svc === 'Dine-in' ? '' : 'wa'}">${o.svc}</span></div><div style="margin:6px 0"><b>${o.qty}x ${o.menu}</b>${o.ad.length ? '<br>+ ' + o.ad.join(', ') : ''}</div><div class="row sp"><span class="chip ${o.ks === 2 ? 'ok' : o.ks ? 'wa' : ''}">${KS[o.ks]}</span><button class="btn g" ${o.ks > 1 ? 'disabled' : ''} onclick="ks('${o.id}')">${o.ks === 0 ? 'Mulai Proses' : o.ks === 1 ? 'Tandai Siap' : 'Selesai'}</button></div><small>${o.id}</small></div>`).join('') : empty('😴', 'Belum ada pesanan masuk'))
+        }
+        function admin() {
+            const t = S.atab; let h = `<h2>Kasir & Admin 🧁</h2><div class="tabs">${[['bayar', 'Pembayaran'], ['menu', 'Kelola Menu'], ['lap', 'Laporan']].map(x => `<button class="${t === x[0] ? 'on' : ''}" onclick="S.atab='${x[0]}';S.err='';render()">${x[1]}</button>`).join('')}</div>`;
+            if (t === 'bayar') { const l = S.orders.filter(o => o.ps === 'Menunggu Konfirmasi' || o.ps === 'Menunggu Pembayaran Tunai'); h += l.length ? l.map(o => `<div class="card"><div class="row sp"><b class="b">${o.id}</b>${chipPs(o.ps)}</div><div>${o.qty}x ${o.menu} · ${o.pay}</div><div class="price">${rp(o.total)}</div><div class="row" style="margin-top:8px"><button class="btn g" onclick="conf('${o.id}',1)">Konfirmasi Lunas</button><button class="btn r" onclick="conf('${o.id}',0)">Tolak</button></div></div>`).join('') : empty('🌈', 'Semua pembayaran sudah beres!') }
+            if (t === 'menu') { [['menus', 'Menu & Paket'], ['addons', 'Add-on']].forEach(([k, ti]) => { h += `<h3 style="margin-top:12px">${ti}</h3>` + S[k].map(m => `<div class="card row" style="margin:8px 0"><span style="font-size:26px">${m.e}</span><div class="m"><b>${m.n}</b><br><span class="price">${rp(m.p)}</span></div><button class="btn ${m.on ? 'g' : 's'}" onclick="tog('${k}',${m.id})">${m.on ? 'Aktif' : 'Nonaktif'}</button></div>`).join('') + `<div class="card"><input id="nn${k === 'menus' ? '' : 'x'}" placeholder="Nama baru"><input id="np${k === 'menus' ? '' : 'x'}" type="number" placeholder="Harga"><button class="btn w" onclick="addNew('${k}')">Tambah ${ti}</button></div>` }); if (S.err) h += `<div class="err">🥺 ${S.err}</div>` }
+            if (t === 'lap') {
+                const mx = { harian: 0, mingguan: 6, bulanan: 29 }[S.per]; h += `<div class="tabs">${[['harian', 'Harian'], ['mingguan', 'Mingguan'], ['bulanan', 'Bulanan']].map(x => `<button class="${S.per === x[0] ? 'on' : ''}" onclick="S.per='${x[0]}';render()">${x[1]}</button>`).join('')}</div>`; const l = S.orders.filter(o => o.ps === 'Lunas' && (o.day || 0) <= mx); if (!l.length) h += empty('📭', 'Belum ada transaksi pada periode ini'); else {
+                    const sum = l.reduce((s, o) => s + o.total, 0), c = {}; l.forEach(o => c[o.menu] = (c[o.menu] || 0) + o.qty); const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0], qn = l.filter(o => o.pay === 'QRIS').length, pc = Math.round(qn / l.length * 100);
+                    h += `<div class="stat"><div class="card c0"><b>${l.length}</b>Pesanan lunas</div><div class="card c1"><b>${rp(sum)}</b>Pendapatan</div></div><div class="card"><small>Menu terlaris</small><div class="b" style="font-size:20px">🏆 ${top[0]} (${top[1]})</div></div><div class="card"><div class="row sp"><span>📱 QRIS ${pc}%</span><span>💵 Tunai ${100 - pc}%</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>`
+                }
+            }
+            return h + `<button class="btn s w" onclick="logout()">Keluar</button>`
+        }
+        function addNew(k) { const s = k === 'menus' ? '' : 'x'; const n = $('#nn' + s).value.trim(), p = +$('#np' + s).value; if (!n || !(p > 0)) { S.err = 'Data belum lengkap atau harga tidak valid'; return render() } S[k].push({ id: Date.now(), n, d: 'Menu baru dari kasir', p, e: k === 'menus' ? '🍛' : '✨', on: 1 }); S.err = ''; toast('Tersimpan! 💾') }
+        function loginView() { return `<div class="ov"><div class="sheet"><h2>Masuk dulu ya 🔐</h2><small>Demo: username <b>${S.login}</b>, password <b>1234</b></small><input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">${S.err ? `<div class="err">🥺 ${S.err}</div>` : ''}<button class="btn w" onclick="doLogin()">Masuk</button><button class="btn r w" onclick="S.login=null;S.err='';render()">Batal</button></div></div>` }
+        function render() {
+            const keep = {}; document.querySelectorAll('input').forEach(i => keep[i.id] = i.value);
+            const r = S.role; $('#app').innerHTML = `<div class="hero"><span class="fl">🍜</span><h1>Warung Seblak Teh Dewi</h1><p>Pesan mandiri, jam pasti, dapur tertata 🌸</p></div><div class="roles">${[['cust', '🧑 Pelanggan'], ['dapur', '👩‍🍳 Dapur'], ['admin', '💖 Kasir']].map(x => `<button class="${r === x[0] ? 'on' : ''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')}</div>${r === 'cust' ? ban() + cust() : r === 'dapur' ? kitchen() + `<button class="btn s w" onclick="logout()">Keluar</button>` : admin()}${r === 'cust' ? `<div class="nav"><div><button class="${S.tab === 'menu' ? 'on' : ''}" onclick="S.tab='menu';render()">🍲 Menu</button><button class="${S.tab === 'orders' ? 'on' : ''}" onclick="S.tab='orders';render()">🧾 Pesanan</button></div></div>` : ''}${sheet()}${S.login ? loginView() : ''}${S.toast ? `<div class="toast">${S.toast}</div>` : ''}`;
+            document.querySelectorAll('input').forEach(i => { if (keep[i.id] !== undefined) i.value = keep[i.id] })
+        }
+        render();
+    </script>
+</body>
+
+</html>
